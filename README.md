@@ -1,4 +1,4 @@
-# Unofficial Filmweb Ratings API dla AIOStreams
+# 🎬⭐ Unofficial Filmweb Ratings API dla AIOStreams
 
 **Polski** | [English](README.en.md)
 
@@ -16,7 +16,7 @@
 Własne źródła ocen ma tylko AIOStreams z funkcją `customRatingSources`, która czeka na scalenie w upstreamie:
 [Viren070/AIOStreams#2023](https://github.com/Viren070/AIOStreams/pull/2023).
 
-## Dodanie w AIOStreams
+## ➕ Dodanie w AIOStreams
 
 Configure → App → Ratings, nowe źródło:
 
@@ -26,7 +26,7 @@ Configure → App → Ratings, nowe źródło:
 Dodatkowe parametry (np. `?title=&year=`) są ignorowane. Publiczna instancja AIOStreams nie łączy się z adresami
 w sieci lokalnej (np. `192.168.x.x`), chyba że ma ustawione `ALLOW_PRIVATE_URLS`.
 
-## Jak to działa
+## ⚙️ Jak to działa
 
 Id Filmwebu pochodzi z Wikidata (IMDb → Filmweb). Gdy Wikidata go nie ma, usługa bierze tytuł i rok z Cinemeta
 i szuka ich w wyszukiwarce Filmwebu. Potem pobiera ocenę z Filmwebu.
@@ -36,7 +36,7 @@ tytułu i roku do wyszukania - 10 min. Przeterminowana ocena idzie od razu, a w 
 czeka na ocenę do 3 s; potem dostaje `404`, a pobieranie oceny trwa dalej. AIOStreams pamięta `404` przez 10 min,
 więc ocena nowego tytułu pojawia się w nim najpóźniej po 10 min.
 
-## Wdrożenie na Cloudflare Workers (plan darmowy)
+## ☁️ Wdrożenie na Cloudflare Workers (plan darmowy)
 
 ```sh
 npx wrangler login
@@ -52,7 +52,7 @@ w panelu Workers → Settings → Domains & Routes albo w `wrangler.toml`:
 routes = [{ pattern = "filmweb.example.com", custom_domain = true }]
 ```
 
-## Wdrożenie na serwerze z Node.js
+## 🖥️ Wdrożenie na serwerze z Node.js
 
 Dowolny host z Node.js 22, np. mały VPS:
 
@@ -60,7 +60,7 @@ Dowolny host z Node.js 22, np. mały VPS:
 PORT=3233 npm start
 ```
 
-## Wdrożenie w Dockerze
+## 🐳 Wdrożenie w Dockerze
 
 ```sh
 docker build -t unofficial-filmweb-ratings-api .
@@ -79,9 +79,15 @@ services:
       - "3233:3233"
 ```
 
-## Lokalnie
+## 🧪 Lokalnie
 
 ```sh
 npm start   # http://localhost:3233, port z PORT
 npm test
 ```
+
+## 🙏 Podziękowania
+
+Pomysł i sposób pobierania ocen z Filmwebu pochodzą z dodatku
+[stremio-oceny-filmweb](https://github.com/kasper-pawlowski/stremio-oceny-filmweb) autorstwa
+[@kasper-pawlowski](https://github.com/kasper-pawlowski). Dzięki!

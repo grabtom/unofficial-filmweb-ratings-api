@@ -1,4 +1,4 @@
-# Unofficial Filmweb Ratings API for AIOStreams
+# 🎬⭐ Unofficial Filmweb Ratings API for AIOStreams
 
 [Polski](README.md) | **English**
 
@@ -16,7 +16,7 @@ rating, or `400 {}` for a bad path.
 Only AIOStreams with the `customRatingSources` feature has custom rating sources; the feature is waiting to be
 merged upstream: [Viren070/AIOStreams#2023](https://github.com/Viren070/AIOStreams/pull/2023).
 
-## Add it in AIOStreams
+## ➕ Add it in AIOStreams
 
 Configure → App → Ratings, new source:
 
@@ -26,7 +26,7 @@ Configure → App → Ratings, new source:
 Extra parameters (for example `?title=&year=`) are ignored. A public AIOStreams instance does not connect to
 addresses in a local network (for example `192.168.x.x`) unless it has `ALLOW_PRIVATE_URLS` set.
 
-## How it works
+## ⚙️ How it works
 
 The Filmweb id comes from Wikidata (IMDb → Filmweb). If Wikidata has none, the service takes the title and year
 from Cinemeta and looks them up in the Filmweb search. Then it fetches the rating from Filmweb.
@@ -36,7 +36,7 @@ title and year to search with, for 10 min. An expired rating is served at once a
 A new title waits up to 3 s for its rating; after that it gets `404` and the lookup goes on. AIOStreams keeps a
 `404` for 10 min, so the rating of a new title shows in it after 10 min at the latest.
 
-## Deploy on Cloudflare Workers (free plan)
+## ☁️ Deploy on Cloudflare Workers (free plan)
 
 ```sh
 npx wrangler login
@@ -52,7 +52,7 @@ Settings → Domains & Routes, or in `wrangler.toml`:
 routes = [{ pattern = "filmweb.example.com", custom_domain = true }]
 ```
 
-## Deploy on a Node.js server
+## 🖥️ Deploy on a Node.js server
 
 Any host with Node.js 22, for example a small VPS:
 
@@ -60,7 +60,7 @@ Any host with Node.js 22, for example a small VPS:
 PORT=3233 npm start
 ```
 
-## Deploy with Docker
+## 🐳 Deploy with Docker
 
 ```sh
 docker build -t unofficial-filmweb-ratings-api .
@@ -79,9 +79,15 @@ services:
       - "3233:3233"
 ```
 
-## Run locally
+## 🧪 Run locally
 
 ```sh
 npm start   # http://localhost:3233, port from PORT
 npm test
 ```
+
+## 🙏 Credits
+
+The idea and the way to fetch ratings from Filmweb come from the
+[stremio-oceny-filmweb](https://github.com/kasper-pawlowski/stremio-oceny-filmweb) addon by
+[@kasper-pawlowski](https://github.com/kasper-pawlowski). Thank you!
