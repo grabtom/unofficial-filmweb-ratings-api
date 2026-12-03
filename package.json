@@ -1,0 +1,13 @@
+{
+  "name": "unofficial-filmweb-ratings-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Filmweb users' rating as an AIOStreams custom rating source",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
