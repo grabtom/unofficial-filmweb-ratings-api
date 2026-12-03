@@ -60,6 +60,25 @@ Any host with Node.js 22, for example a small VPS:
 PORT=3233 npm start
 ```
 
+## Deploy with Docker
+
+```sh
+docker build -t unofficial-filmweb-ratings-api .
+docker run -d --init --restart unless-stopped -p 3233:3233 --name filmweb-ratings unofficial-filmweb-ratings-api
+```
+
+Or in `docker-compose.yaml`:
+
+```yaml
+services:
+  filmweb-ratings:
+    build: https://github.com/grabtom/unofficial-filmweb-ratings-api.git
+    init: true  # node as PID 1 does not stop on SIGTERM
+    restart: unless-stopped
+    ports:
+      - "3233:3233"
+```
+
 ## Run locally
 
 ```sh

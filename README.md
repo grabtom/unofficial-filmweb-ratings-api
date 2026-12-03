@@ -60,6 +60,25 @@ Dowolny host z Node.js 22, np. mały VPS:
 PORT=3233 npm start
 ```
 
+## Wdrożenie w Dockerze
+
+```sh
+docker build -t unofficial-filmweb-ratings-api .
+docker run -d --init --restart unless-stopped -p 3233:3233 --name filmweb-ratings unofficial-filmweb-ratings-api
+```
+
+Albo w `docker-compose.yaml`:
+
+```yaml
+services:
+  filmweb-ratings:
+    build: https://github.com/grabtom/unofficial-filmweb-ratings-api.git
+    init: true  # node jako PID 1 nie kończy się na SIGTERM
+    restart: unless-stopped
+    ports:
+      - "3233:3233"
+```
+
 ## Lokalnie
 
 ```sh
